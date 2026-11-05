@@ -17,6 +17,10 @@ ipq95xx_setup_interfaces()
 	askey,sbe1v1k)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
 		;;
+	cznic,turris-omnia-ng)
+		ucidef_set_interfaces_lan_wan "eth1 eth2 eth3 sfp0 sfp1" "eth0"
+		ucidef_set_interface "eth0" device "eth0" protocol "dhcp"
+		;;
 	linksys,ln6001)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
 		;;

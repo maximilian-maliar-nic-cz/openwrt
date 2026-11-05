@@ -8,10 +8,10 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ath11k-firmware
-PKG_SOURCE_DATE:=2024-10-14
-PKG_SOURCE_VERSION:=15f050122da5ef5bef2cc8c7c19dfb7f98060a49
-PKG_MIRROR_HASH:=e7a89d1570f32552ade539376181494724b5eafb31d00451ff2dcf5a2922a0cb
-PKG_RELEASE:=2
+PKG_SOURCE_DATE:=2026-10-30
+PKG_SOURCE_VERSION:=6de72b1a82f9d8cdc85f8562e856b02c010e8b67
+PKG_MIRROR_HASH:=a88a155c232ed46468a48c0d77f7dad60e23d514134e883de88b9b46b6eae971# skip #e7a89d1570f32552ade539376181494724b5eafb31d00451ff2dcf5a2922a0cb
+PKG_RELEASE:=3
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://git.codelinaro.org/clo/ath-firmware/ath11k-firmware.git
@@ -103,6 +103,10 @@ define Package/ath11k-firmware-ipq6018/install
 endef
 
 define Package/ath11k-firmware-ipq9574/install
+	$(INSTALL_DIR) $(1)/lib/firmware/ath11k/IPQ9574/hw1.0
+	$(INSTALL_DATA) \
+		$(PKG_BUILD_DIR)/IPQ9574/hw1.0/board-2.bin \
+		$(1)/lib/firmware/ath11k/IPQ9574/hw1.0/
 	$(INSTALL_DIR) $(1)/lib/firmware/IPQ9574
 	$(INSTALL_DATA) \
 		$(BUILD_DIR)/$(ATH11K_LEGACY_FW_SUBDIR)/$(ATH11K_IPQ9574_SUBDIR)/q6_fw.mdt \

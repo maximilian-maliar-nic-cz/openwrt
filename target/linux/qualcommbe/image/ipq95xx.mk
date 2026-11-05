@@ -47,6 +47,20 @@ define Device/linksys_ln6001
 endef
 TARGET_DEVICES += linksys_ln6001
 
+define Device/cznic_turris-omnia-ng
+	$(call Device/FitImageLzma)
+	DEVICE_VENDOR := CZ.NIC
+	DEVICE_MODEL := Turris Omnia NG
+	DEVICE_DTS_CONFIG := config@turris-omnia-ng
+	SOC := ipq9574
+	DEVICE_PACKAGES := kmod-ath12k ath12k-firmware-qcn9274 kmod-i2c-mux-pca954x kmod-fs-btrfs kmod-sdhci kmod-gpio-pca953x kmod-sfp
+	KERNEL_INSTALL := 1
+	KERNEL_SIZE := $(if $(CONFIG_DEBUG),8680k,8680k)
+	IMAGE_SIZE := 58344k
+	IMAGE/sysupgrade.bin := append-kernel | pad-to $$$$(KERNEL_SIZE) | append-rootfs | pad-rootfs | append-metadata
+endef
+TARGET_DEVICES += cznic_turris-omnia-ng
+
 define Device/qcom_rdp433
 	$(call Device/FitImageLzma)
 	DEVICE_VENDOR := Qualcomm Technologies, Inc.
